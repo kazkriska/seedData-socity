@@ -1,11 +1,12 @@
 import { Pool } from "pg";
 import "dotenv/config";
 
+let pool;
+
 /**
  * We use a global variable to ensure the pool is not re-initialized
  * multiple times during development with Fast Refresh.
  */
-let pool;
 
 if (process.env.NODE_ENV === "production") {
   pool = new Pool({
